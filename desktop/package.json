@@ -1,0 +1,23 @@
+{
+  "name": "meme-generator-desktop",
+  "version": "1.0.0",
+  "description": "Meme Generator for Windows",
+  "main": "main.js",
+  "author": "ahmed2252003",
+  "license": "MIT",
+  "scripts": {
+    "prepare-web": "node -e \"const fs=require('fs');fs.rmSync('app',{recursive:true,force:true});fs.cpSync('../web','app',{recursive:true})\"",
+    "start": "npm run prepare-web && electron .",
+    "dist": "npm run prepare-web && electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.ahmed2252003.memegenerator",
+    "productName": "Meme Generator",
+    "files": ["main.js", "app/**/*"],
+    "win": { "target": ["nsis", "portable"] }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
